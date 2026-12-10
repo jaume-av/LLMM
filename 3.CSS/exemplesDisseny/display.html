@@ -11,6 +11,7 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Display</h1>
+    <p><code>display</code> determina com entra un element en el flux de la pàgina. En un contenidor, valors com <code>flex</code> i <code>grid</code> també organitzen els fills.</p>
     <section class="bloc">
         <h2>Block, inline i inline-block</h2>
         <div class="escena"><p>Abans <span class="mostra" style="display:block;width:120px;outline:1px solid">block</span> Després</p><p>Abans <span class="mostra" style="display:inline;width:120px;outline:1px solid">inline</span> Després</p><p>Abans <span class="mostra" style="display:inline-block;width:120px;outline:1px solid">inline-block</span> Després</p></div>
@@ -18,7 +19,7 @@
 .linia { display: inline; }
 .linia-caixa { display: inline-block; }
 .mostra { width: 120px; }</code></pre>
-        <p><code>block</code> ocupa una línia pròpia. <code>inline</code> continua en la línia i, en un <code>span</code>, el <code>width</code> no s’aplica. <code>inline-block</code> continua en la línia i respecta l’amplària.</p>
+        <p>Les tres mostres tenen <code>width: 120px</code>. <code>block</code> comença una línia pròpia. El <code>span</code> amb <code>inline</code> continua amb el text i ocupa l’ample que necessita el contingut. Amb <code>inline-block</code>, continua en la línia si hi cap i la caixa sí que mesura 120 px.</p>
     </section>
     <section class="bloc">
         <h2>Flex i grid</h2>
@@ -26,6 +27,15 @@
         <pre><code>.fila { display: flex; gap: 8px; }
 .quadricula { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }</code></pre>
         <p>Flex distribueix els elements en una fila en este exemple. Grid els reparteix en dues columnes.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>display: none i el lloc en el flux</h2>
+        <div class="escena">
+            <p style="margin:0">Abans <span class="mostra" style="display:none">Caixa oculta</span> Després</p>
+        </div>
+        <pre><code>.oculta { display: none; }</code></pre>
+        <p>La caixa desapareix i el text següent ocupa el lloc disponible. En la fitxa de <a href="visibilitat.html">visibilitat</a> pots comparar-ho amb una caixa oculta que conserva l’espai.</p>
     </section>
 </main>
 </body>

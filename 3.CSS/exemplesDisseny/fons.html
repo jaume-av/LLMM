@@ -11,19 +11,44 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Fons</h1>
+    <p>Una imatge de fons es pinta dins de la caixa. Pots decidir on comença, quant ocupa i si es repeteix.</p>
     <section class="bloc">
         <h2>Mida i posició d’una imatge de fons</h2>
         <div class="escena"><div class="comparacio"><section><p class="etiqueta"><code>cover</code></p><div style="height:150px;background:#d6e5f7 url(patro.svg) center/cover no-repeat"></div></section><section><p class="etiqueta"><code>contain</code></p><div style="height:150px;background:#d6e5f7 url(patro.svg) center/contain no-repeat"></div></section></div></div>
         <pre><code>.caixa { background-image: url(&quot;patro.svg&quot;); background-repeat: no-repeat; background-position: center; }
 .cobrir { background-size: cover; }
 .contindre { background-size: contain; }</code></pre>
-        <p><code>cover</code> ompli tota la caixa i pot retallar part de la imatge. <code>contain</code> mostra la imatge completa i pot deixar espai lliure.</p>
+        <p><code>cover</code> ompli tota la caixa i pot retallar part de la imatge. <code>contain</code> mostra la imatge completa i pot deixar espai lliure. Ací <code>center</code> manté la imatge centrada en els dos casos.</p>
     </section>
     <section class="bloc">
         <h2>Repetició del fons</h2>
         <div class="escena"><div style="height:90px;background:#d6e5f7 url(patro.svg) left center/80px auto repeat-x"></div></div>
         <pre><code>.caixa { background: url(&quot;patro.svg&quot;) left center / 80px auto repeat-x; }</code></pre>
         <p><code>repeat-x</code> repeteix la imatge en horitzontal.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Posició, color i capes de fons</h2>
+        <div class="escena">
+            <div style="height:130px;background:linear-gradient(90deg, rgb(255 255 255 / 70%), transparent), #d6e5f7 url(patro.svg) right bottom / 160px auto no-repeat"></div>
+        </div>
+        <pre><code>.caixa {
+    background:
+        linear-gradient(90deg, rgb(255 255 255 / 70%), transparent),
+        #d6e5f7 url(&quot;patro.svg&quot;) right bottom / 160px auto no-repeat;
+}</code></pre>
+        <p>La coma separa les capes. El degradat apareix damunt de la imatge perquè està escrit primer. <code>right bottom</code> alinea la imatge amb la dreta i la part inferior. Després de la barra va la mida. El color queda al fons de totes les capes.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Com es mou el fons en desplaçar el contingut</h2>
+        <div class="escena">
+            <div class="comparacio"><section><p><code>scroll</code></p><div tabindex="0" style="height:90px;overflow:auto;background:url(patro.svg) left top / 120px auto no-repeat scroll"><div style="height:180px;padding-top:45px">Desplaça el text</div></div></section><section><p><code>local</code></p><div tabindex="0" style="height:90px;overflow:auto;background:url(patro.svg) left top / 120px auto no-repeat local"><div style="height:180px;padding-top:45px">Desplaça el text</div></div></section></div>
+        </div>
+        <pre><code>.caixa { overflow: auto; }
+.normal { background-attachment: scroll; }
+.local { background-attachment: local; }</code></pre>
+        <p>En un requadre amb desplaçament propi, <code>scroll</code> manté el fons lligat al requadre i <code>local</code> el mou amb el contingut. El valor <code>fixed</code> pren com a referència la finestra.</p>
     </section>
 </main>
 </body>

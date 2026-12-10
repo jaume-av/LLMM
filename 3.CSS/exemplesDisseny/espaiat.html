@@ -5,24 +5,103 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marge i emplenament · Regles CSS</title>
     <link rel="stylesheet" href="exemples.css">
-    
+    <style>
+        input[type="range"] { display: block; width: min(100%, 320px); }
+        .marc-marge { display: flow-root; }
+        .caixa-marge { margin: 20px 30px 10px 15px; border: 2px solid; }
+        .caixa-padding { padding: 10px 25px; border: 2px solid; }
+        .contingut { display: block; background: white; }
+        .parella { display: flex; align-items: flex-start; }
+        .parella > div { border: 2px solid #123c69; }
+        #primera { margin-right: 20px; padding: 8px; }
+        .veina { padding: 8px; }
+    </style>
 </head>
 <body>
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Marge i emplenament</h1>
+    <p>Fixa’t en la vora de la caixa. El <code>margin</code> separa la caixa del que té <strong>fora</strong>. El <code>padding</code> separa el contingut de la vora, per <strong>dins</strong>.</p>
+
     <section class="bloc">
         <h2 id="marge">El marge crea espai exterior</h2>
-        <div class="escena"><div class="caixa-referencia" style="display:flow-root"><div class="mostra" style="margin:20px 30px 10px 15px">La caixa blava és l’element.</div></div></div>
-        <pre><code>.caixa { margin: 20px 30px 10px 15px; }</code></pre>
-        <p>Des de dalt i en sentit horari, els marges fan 20, 30, 10 i 15 px. L’espai gris queda fora del fons blau.</p>
+        <div class="escena">
+            <div class="caixa-referencia marc-marge">
+                <div class="mostra caixa-marge">La caixa blava acaba en la vora. L’espai gris que l’envolta és el marge en este exemple.</div>
+            </div>
+        </div>
+        <pre><code>.caixa {
+    margin: 20px 30px 10px 15px;
+}</code></pre>
+        <p>Amb quatre valors, comença dalt i continua en sentit horari: <strong>dalt</strong> 20 px, <strong>dreta</strong> 30 px, <strong>baix</strong> 10 px i <strong>esquerra</strong> 15 px. Per canviar només el de la dreta, pots usar <code>margin-right</code>.</p>
     </section>
+
     <section class="bloc">
         <h2 id="padding">El padding crea espai interior</h2>
-        <div class="escena"><div class="mostra" style="padding:10px 25px;border:2px solid"><span style="background:white">Contingut</span></div></div>
-        <pre><code>.caixa { padding: 10px 25px; border: 2px solid; }</code></pre>
-        <p>Els 10 px s’apliquen dalt i baix. Els 25 px s’apliquen a l’esquerra i a la dreta. El blau entre el contingut i la vora mostra l’espai interior.</p>
+        <div class="escena">
+            <div class="mostra caixa-padding">
+                <span class="contingut">Contingut de la caixa</span>
+            </div>
+        </div>
+        <pre><code>.caixa {
+    padding: 10px 25px;
+    border: 2px solid;
+}</code></pre>
+        <p>La zona blanca és el contingut. La franja blava entre el contingut i la vora és el <code>padding</code>. Amb dos valors, el primer s’aplica <strong>dalt i baix</strong> i el segon, <strong>a l’esquerra i a la dreta</strong>. Pots canviar només l’esquerre amb <code>padding-left</code>.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Prova les dues propietats en la mateixa caixa</h2>
+        <p>Mou els controls i mira la caixa A. Amb el marge es mou la caixa B. Amb el padding es mou el text d’A dins de la seua vora, i A es fa més ampla perquè no té una amplària fixa.</p>
+        <label class="control" for="marge-dret">
+            <code>margin-right</code> d’A: <output id="marge-valor" for="marge-dret">20</output> px
+            <input id="marge-dret" type="range" min="0" max="40" value="20">
+        </label>
+        <label class="control" for="padding-esquerre">
+            <code>padding-left</code> d’A: <output id="padding-valor" for="padding-esquerre">8</output> px
+            <input id="padding-esquerre" type="range" min="0" max="40" value="8">
+        </label>
+        <div class="escena parella">
+            <div class="mostra" id="primera"><span class="contingut">Caixa A</span></div>
+            <div class="mostra veina">Caixa B</div>
+        </div>
+        <pre><code id="codi-espaiat">.caixa-a {
+    margin-right: 20px;
+    padding: 8px;
+    padding-left: 8px;
+}</code></pre>
+    </section>
+
+    <section class="bloc">
+        <h2>Quan repetim els valors</h2>
+        <div class="escena">
+            <div class="caixa-referencia marc-marge">
+                <div class="mostra" style="margin:12px;padding:8px 20px;border:2px solid">
+                    <span class="contingut">Contingut</span>
+                </div>
+            </div>
+        </div>
+        <pre><code>.caixa { margin: 12px; padding: 8px 20px; border: 2px solid; }</code></pre>
+        <p>Un valor de <code>margin</code> o <code>padding</code> s’aplica als quatre costats. Amb dos valors, el primer correspon a dalt i baix, i el segon a esquerra i dreta. La mateixa regla d’escriptura servix per a les dues propietats.</p>
     </section>
 </main>
+<script>
+    const marge = document.getElementById('marge-dret');
+    const padding = document.getElementById('padding-esquerre');
+    const caixa = document.getElementById('primera');
+
+    function actualitza() {
+        caixa.style.marginRight = marge.value + 'px';
+        caixa.style.paddingLeft = padding.value + 'px';
+        document.getElementById('marge-valor').value = marge.value;
+        document.getElementById('padding-valor').value = padding.value;
+        document.getElementById('codi-espaiat').textContent =
+            '.caixa-a {\n    margin-right: ' + marge.value + 'px;\n    padding: 8px;\n    padding-left: ' + padding.value + 'px;\n}';
+    }
+
+    marge.addEventListener('input', actualitza);
+    padding.addEventListener('input', actualitza);
+    actualitza();
+</script>
 </body>
 </html>

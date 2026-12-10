@@ -11,17 +11,28 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Text i tipografia</h1>
+    <p>Les propietats de font donen forma al text. Compara les mostres per identificar quina part del text canvia en cada cas.</p>
     <section class="bloc">
         <h2>Família, grandària i gruix</h2>
         <div class="escena"><p class="etiqueta">Text amb els estils de la pàgina.</p><p style="font-family:Georgia,serif;font-size:24px;font-weight:bold;margin:0">Text amb els estils de l’exemple.</p></div>
         <pre><code>.text { font-family: Georgia, serif; font-size: 24px; font-weight: bold; }</code></pre>
-        <p>El navegador prova Georgia primer. Si no està disponible, tria una font de la família serif.</p>
+        <p>El navegador prova Georgia primer. Si no està disponible, tria una font de la família <code>serif</code>. <code>font-size</code> fixa la grandària i <code>font-weight</code> controla el gruix. <code>normal</code> correspon habitualment a 400 i <code>bold</code> a 700.</p>
     </section>
     <section class="bloc">
         <h2>Propietat abreujada font</h2>
         <div class="escena"><p style="font:italic small-caps 22px/1.5 Georgia,serif;margin:0">Text en cursiva i versaletes.<br>Segona línia.</p></div>
         <pre><code>.text { font: italic small-caps 22px/1.5 Georgia, serif; }</code></pre>
-        <p>La barra separa la grandària de la lletra de l’altura de línia.</p>
+        <p>En <code>22px/1.5</code>, el text fa 22 px i cada línia fa 1,5 vegades eixa mida. La declaració també indica l’estil, les versaletes i la llista de fonts.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Cursiva i versaletes</h2>
+        <div class="escena">
+            <p style="font-style:italic">Esta frase va en cursiva.</p><p style="font-variant:small-caps">Les minúscules es veuen com majúscules menudes.</p>
+        </div>
+        <pre><code>.cursiva { font-style: italic; }
+.versaletes { font-variant: small-caps; }</code></pre>
+        <p><code>font-style</code> permet aplicar cursiva o inclinació. <code>small-caps</code> mostra les minúscules amb forma de majúscula menuda. El resultat depén de la font disponible.</p>
     </section>
 </main>
 </body>

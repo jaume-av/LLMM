@@ -11,12 +11,24 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Colors i transparència</h1>
+    <p>Amb <code>color</code> canvies el text. Amb <code>background-color</code> canvies el fons de la caixa.</p>
     <section class="bloc">
         <h2>Transparència del fons i de tot l’element</h2>
         <div class="escena"><div class="comparacio"><div style="background-color:rgb(26 108 193 / 40%);color:#142c44">Només el fons és transparent</div><div style="background-color:rgb(26 108 193);opacity:.4;color:#142c44">Tot l’element perd opacitat</div></div></div>
         <pre><code>.fons { background-color: rgb(26 108 193 / 40%); }
 .element { background-color: rgb(26 108 193); opacity: 0.4; }</code></pre>
-        <p>El canal alfa afecta el color del fons. <code>opacity</code> també fa transparent el text i la resta del contingut.</p>
+        <p>En <code>rgb(26 108 193 / 40%)</code>, el 40% és el canal alfa del color del fons. El text manté el seu color. Amb <code>opacity: 0.4</code>, el navegador aplica eixa opacitat al conjunt de la caixa, incloent-hi el text.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Un mateix color escrit de diverses maneres</h2>
+        <div class="escena">
+            <div class="comparacio"><div style="background:steelblue;color:#fff">Nom: steelblue</div><div style="background:#4682b4;color:#fff">Hexadecimal: #4682b4</div><div style="background:rgb(70 130 180);color:#fff">RGB: 70, 130, 180</div></div>
+        </div>
+        <pre><code>.nom { background-color: steelblue; }
+.hex { background-color: #4682b4; }
+.rgb { background-color: rgb(70 130 180); }</code></pre>
+        <p>El nom, l’hexadecimal i els tres canals RGB representen el mateix blau. Amb HSL pots descriure un color pel matís, la saturació i la lluminositat. En RGB i HSL pots afegir un canal alfa per ajustar la transparència.</p>
     </section>
 </main>
 </body>

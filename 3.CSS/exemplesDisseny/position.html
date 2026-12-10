@@ -11,25 +11,35 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Posició</h1>
+    <p>Per entendre <code>position</code>, pregunta’t si l’element conserva el seu lloc i quina caixa es pren com a referència per a <code>top</code>, <code>right</code>, <code>bottom</code> i <code>left</code>.</p>
     <section class="bloc">
         <h2>Relative conserva el lloc original</h2>
         <div class="escena"><div class="caixa-referencia" style="width:100px;height:28px"><div class="mostra" style="position:relative;top:10px;left:20px">Moguda</div></div><p>El text següent manté el seu lloc.</p></div>
         <pre><code>.caixa { position: relative; top: 10px; left: 20px; }</code></pre>
-        <p>El rectangle discontinu marca el lloc original. El desplaçament visual no reordena el contingut següent.</p>
+        <p>El rectangle discontinu marca el lloc original. Amb <code>top: 10px</code> es mou 10 px cap avall i amb <code>left: 20px</code>, 20 px a la dreta. El text de davall conserva el lloc.</p>
     </section>
     <section class="bloc">
         <h2>Absolute usa un contenidor de referència</h2>
         <div class="escena"><div class="caixa-referencia" style="position:relative;min-height:75px;padding:8px"><span>Contenidor</span><span class="mostra" style="position:absolute;top:8px;right:8px">Absolute</span></div></div>
         <pre><code>.contenidor { position: relative; }
 .caixa { position: absolute; top: 8px; right: 8px; }</code></pre>
-        <p>La caixa es col·loca a 8 px de dalt i de la dreta del contenidor posicionat. No reserva espai en el flux normal.</p>
+        <p>La caixa pren com a referència l’ancestre posicionat més pròxim. Ací és el contenidor amb <code>position: relative</code>. Es col·loca a 8 px de dalt i de la dreta i deixa de reservar espai en el flux normal.</p>
     </section>
     <section class="bloc">
         <h2>Fixed i sticky quan desplaces la pàgina</h2>
         <div class="escena"><details><summary>Mostra una etiqueta fixa</summary><span class="mostra" style="position:fixed;right:12px;bottom:12px;z-index:1;padding:6px;pointer-events:none">Fixed</span></details><div class="caixa-referencia" style="overflow:auto;height:110px;margin-top:12px"><p>Desplaça este requadre.</p><div class="mostra" style="position:sticky;top:0">Sticky</div><div style="min-height:180px">Contingut del requadre</div></div></div>
         <pre><code>.fixa { position: fixed; right: 12px; bottom: 12px; }
 .enganxada { position: sticky; top: 0; }</code></pre>
-        <p>L’etiqueta fixa pren la finestra com a referència. L’etiqueta sticky s’enganxa al capdamunt del requadre quan hi desplaces el contingut.</p>
+        <p>Obri «Mostra una etiqueta fixa» i desplaça la pàgina. L’etiqueta queda al cantó de la finestra. Ara desplaça el requadre. L’etiqueta <code>sticky</code> comença al seu lloc i s’enganxa a dalt del requadre quan hi arriba, dins dels límits del contenidor.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Static és la posició normal</h2>
+        <div class="escena">
+            <div class="mostra" style="position:static;top:20px">A</div><div class="mostra" style="margin-top:8px">B</div>
+        </div>
+        <pre><code>.caixa { position: static; top: 20px; }</code></pre>
+        <p>Amb <code>static</code>, A i B seguixen l’ordre normal del document. El <code>top</code> de la primera caixa no provoca cap desplaçament.</p>
     </section>
 </main>
 </body>

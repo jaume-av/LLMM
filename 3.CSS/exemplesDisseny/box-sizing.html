@@ -11,6 +11,7 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Model de caixa i box-sizing</h1>
+    <p>Una caixa té contingut, <code>padding</code> (espai interior), vora i marge (espai exterior). <code>box-sizing</code> indica què mesuren <code>width</code> i <code>height</code>.</p>
     <section class="bloc">
         <h2>La mateixa caixa amb els dos valors</h2>
         <div class="escena"><label class="control"><input id="mode" type="checkbox"> Activa <code>border-box</code></label>
@@ -23,7 +24,11 @@
     border: 2px solid;
     box-sizing: content-box;
 }</code></pre>
-        <p>Amb <code>content-box</code>, les mides corresponen al contingut. Amb <code>border-box</code>, es mesuren de vora a vora. El marge queda fora en els dos casos.</p>
+        <ul>
+            <li><strong><code>content-box</code></strong>: els 300 × 150 px són del contingut. A cada costat se sumen 10 px de <code>padding</code> i 2 px de vora. Afegim 24 px a l’amplària i 24 px a l’altura. La caixa fa <strong>324 × 174 px</strong>.</li>
+            <li><strong><code>border-box</code></strong>: els 300 × 150 px ja són de vora a vora. Restem 24 px en cada dimensió per saber què queda per al contingut: <strong>276 × 126 px</strong>.</li>
+        </ul>
+        <p>En l’amplària comptem esquerra i dreta. En l’altura comptem dalt i baix. El marge queda fora de les dos mides.</p>
     </section>
     <script>
         const mode = document.getElementById('mode');

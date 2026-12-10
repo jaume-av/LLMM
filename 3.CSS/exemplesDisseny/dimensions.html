@@ -5,26 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dimensions · Regles CSS</title>
     <link rel="stylesheet" href="exemples.css">
-    
+    <style>
+        input[type="range"] { display: block; width: min(100%, 320px); }
+        .contenidor-demo { box-sizing: border-box; max-width: 100%; }
+        .contenidor-demo .mostra { overflow-wrap: anywhere; }
+        .contenidor-demo .mostra + .mostra { margin-top: 8px; }
+        .fixa { width: 120px; height: 60px; }
+        .relativa { width: 50%; min-height: 60px; }
+        .limitada { width: 80%; min-width: 135px; max-width: 270px; }
+        .altes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+        .altes .mostra { width: min(100%, 150px); }
+        .altura-fixa { height: 60px; overflow: auto; }
+        .altura-auto { height: auto; }
+        .finestra { width: 50vw; height: 20vh; }
+    </style>
 </head>
 <body>
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Dimensions</h1>
+    <p><code>width</code> controla l’amplària d’una caixa i <code>height</code>, l’altura. Si la mida és relativa, cal saber respecte a què es calcula.</p>
+
     <section class="bloc">
         <h2>Mida fixa i mida relativa</h2>
-        <div class="escena"><div class="caixa-referencia" style="max-width:260px"><div class="mostra" style="width:120px;height:60px">120 × 60 px</div><div class="mostra" style="width:50%;margin-top:8px">50%</div></div></div>
-        <pre><code>/* Contenidor de 260 px com a màxim */
-.fixa { width: 120px; height: 60px; }
+        <p>Canvia l’amplària del contenidor gris i compara què passa amb les dues caixes blaves.</p>
+        <label class="control" for="amplaria">Amplària assignada al contenidor: <output id="amplaria-valor" for="amplaria">260</output> px</label>
+        <input id="amplaria" type="range" min="160" max="400" value="260">
+        <div class="escena">
+            <div class="caixa-referencia contenidor-demo" id="contenidor-fixa" style="width: 260px">
+                <div class="mostra fixa">120 px</div>
+                <div class="mostra relativa">50%</div>
+            </div>
+        </div>
+        <p id="lectura-amplaria" aria-live="polite"></p>
+        <pre><code>.fixa { width: 120px; height: 60px; }
 .relativa { width: 50%; }</code></pre>
-        <p>La primera caixa té una mida fixa. La segona ocupa la meitat de l’amplària disponible del contenidor.</p>
+        <p>La primera sempre fa 120 px. La segona pren com a referència el seu <strong>contenidor</strong>: quan este fa 260 px, el 50% són 130 px.</p>
     </section>
+
     <section class="bloc">
-        <h2>Límits i altura automàtica</h2>
-        <div class="escena"><div class="mostra" style="width:80%;min-width:135px;max-width:270px;height:auto">L’amplària varia amb l’espai disponible. L’altura s’ajusta quan el text ocupa més línies.</div></div>
-        <pre><code>.caixa { width: 80%; min-width: 135px; max-width: 270px; height: auto; }</code></pre>
-        <p>En canviar l’amplària de la finestra, la caixa pot créixer o reduir-se entre els dos límits. <code>vh</code> i <code>vw</code> permeten prendre com a referència l’altura i l’amplària de la finestra.</p>
+        <h2>Amplària mínima i màxima</h2>
+        <p>La caixa prova d’ocupar el 80% del contenidor, amb un mínim de 135 px i un màxim de 270 px.</p>
+        <label class="control" for="limit">Amplària assignada al contenidor: <output id="limit-valor" for="limit">260</output> px</label>
+        <input id="limit" type="range" min="150" max="400" value="260">
+        <div class="escena">
+            <div class="caixa-referencia contenidor-demo" id="contenidor-limit" style="width: 260px">
+                <div class="mostra limitada">Caixa amb límits</div>
+            </div>
+        </div>
+        <p id="lectura-limit" aria-live="polite"></p>
+        <pre><code>.limitada {
+    width: 80%;
+    min-width: 135px;
+    max-width: 270px;
+}</code></pre>
+        <ul>
+            <li>Amb un contenidor de 150 px, el 80% són 120 px i s’aplica el mínim de <strong>135 px</strong>.</li>
+            <li>Amb 260 px, el 80% són <strong>208 px</strong> i la mida queda entre els dos límits.</li>
+            <li>Amb 400 px i prou espai en la finestra, el 80% són 320 px i s’aplica el màxim de <strong>270 px</strong>.</li>
+        </ul>
+    </section>
+
+    <section class="bloc">
+        <h2>Altura fixa o ajustada al text</h2>
+        <div class="escena altes">
+            <div class="mostra altura-fixa"><strong>60 px.</strong> Este text ocupa més línies que l’espai disponible. Pots desplaçar-lo dins de la caixa.</div>
+            <div class="mostra altura-auto"><strong>Auto.</strong> Este text ocupa més línies i la caixa creix fins que hi cap sencer.</div>
+        </div>
+        <pre><code>.altura-fixa { height: 60px; overflow: auto; }
+.altura-auto { height: auto; }</code></pre>
+        <p><code>height: auto</code> deixa que l’altura seguisca el contingut. En una caixa amb altura fixa, <code>overflow: auto</code> permet desplaçar el text si ix de l’espai disponible.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Mides relatives a la finestra</h2>
+        <div class="escena">
+            <div class="mostra finestra">50vw × 20vh</div>
+        </div>
+        <pre><code>.finestra { width: 50vw; height: 20vh; }</code></pre>
+        <p><code>50vw</code> és la meitat de l’amplària visible de la finestra. <code>20vh</code> és una cinquena part de l’altura visible. Prova a canviar la mida de la finestra i compara-ho amb el <code>50%</code> del primer exemple.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>em i rem segons la mida de lletra</h2>
+        <div class="escena">
+            <div style="font-size:20px">
+                <div class="mostra" style="width:8em">8em</div>
+                <div class="mostra" style="width:8rem;margin-top:8px">8rem</div>
+            </div>
+        </div>
+        <pre><code>.contenidor { font-size: 20px; }
+.em { width: 8em; }
+.rem { width: 8rem; }</code></pre>
+        <p>En propietats com <code>width</code> o <code>padding</code>, <code>em</code> usa la mida de lletra de l’element. Ací hereta 20 px, així que <code>8em</code> són 160 px. <code>rem</code> usa la mida de lletra d’<code>html</code>. Si és 16 px, <code>8rem</code> són 128 px. Quan uses <code>em</code> en <code>font-size</code>, la referència és la mida heretada.</p>
     </section>
 </main>
+<script>
+    const format = new Intl.NumberFormat('ca', { maximumFractionDigits: 1 });
+    const px = value => format.format(value) + ' px';
+    const width = element => element.getBoundingClientRect().width;
+
+    function controlaAmplaria(inputId, outputId, containerId, mostraMides) {
+        const input = document.getElementById(inputId);
+        const output = document.getElementById(outputId);
+        const container = document.getElementById(containerId);
+
+        function actualitza() {
+            output.value = input.value;
+            container.style.width = input.value + 'px';
+            mostraMides(container);
+        }
+
+        input.addEventListener('input', actualitza);
+        new ResizeObserver(() => mostraMides(container)).observe(container);
+        actualitza();
+    }
+
+    controlaAmplaria('amplaria', 'amplaria-valor', 'contenidor-fixa', container => {
+        document.getElementById('lectura-amplaria').textContent =
+            'Contenidor: ' + px(width(container)) +
+            ' · Caixa de 120 px: ' + px(width(container.querySelector('.fixa'))) +
+            ' · Caixa del 50%: ' + px(width(container.querySelector('.relativa')));
+    });
+
+    controlaAmplaria('limit', 'limit-valor', 'contenidor-limit', container => {
+        document.getElementById('lectura-limit').textContent =
+            'Contenidor: ' + px(width(container)) +
+            ' · 80% del contenidor: ' + px(width(container) * 0.8) +
+            ' · Amplària aplicada: ' + px(width(container.querySelector('.limitada')));
+    });
+</script>
 </body>
 </html>

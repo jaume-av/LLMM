@@ -11,6 +11,7 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Vora, forma i ombra</h1>
+    <p>La vora envolta el contingut i el <code>padding</code>. Pots canviar-ne el gruix, l’estil i el color, arrodonir les cantonades o dibuixar-hi una ombra.</p>
     <section class="bloc">
         <h2 id="vora">Estils de vora</h2>
         <div class="escena"><div class="comparacio"><div style="border:3px solid;">solid</div><div style="border:3px dashed;">dashed</div><div style="border:3px dotted;">dotted</div><div style="border:5px double;">double</div></div></div>
@@ -18,7 +19,7 @@
 .ratlles { border: 3px dashed; }
 .punts { border: 3px dotted; }
 .doble { border: 5px double; }</code></pre>
-        <p>El segon valor indica com es dibuixa la línia.</p>
+        <p><code>border: 3px dashed #123c69</code> combina gruix, estil i color. <code>dashed</code> dibuixa ratlles, <code>dotted</code> dibuixa punts i <code>double</code> dibuixa una línia doble.</p>
     </section>
     <section class="bloc">
         <h2 id="arrodoniment">Arrodonir una vora</h2>
@@ -32,7 +33,19 @@
         <div class="escena"><div class="comparacio"><div style="box-shadow:4px 5px 12px rgb(0 0 0 / 25%)">Ombra exterior</div><div style="box-shadow:inset 4px 5px 12px rgb(0 0 0 / 25%)">Ombra interior</div></div></div>
         <pre><code>.exterior { box-shadow: 4px 5px 12px rgb(0 0 0 / 25%); }
 .interior { box-shadow: inset 4px 5px 12px rgb(0 0 0 / 25%); }</code></pre>
-        <p>Els dos primers valors desplacen l’ombra i el tercer la difumina. Amb <code>inset</code>, l’ombra es dibuixa dins de la caixa.</p>
+        <p>En <code>4px 5px 12px</code>, els 4 px desplacen l’ombra a la dreta, els 5 px la desplacen cap avall i els 12 px indiquen el difuminat. El color amb alfa controla la transparència. Amb <code>inset</code>, l’ombra es dibuixa dins de la caixa.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Vores diferents en cada costat</h2>
+        <div class="escena">
+            <div class="mostra" style="padding:12px;border-top:4px solid #123c69;border-bottom:2px dashed #2b6b96">Vora superior i inferior</div>
+        </div>
+        <pre><code>.caixa {
+    border-top: 4px solid #123c69;
+    border-bottom: 2px dashed #2b6b96;
+}</code></pre>
+        <p>Pots donar un estil propi a cada costat amb <code>border-top</code>, <code>border-right</code>, <code>border-bottom</code> i <code>border-left</code>.</p>
     </section>
 </main>
 </body>

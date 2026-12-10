@@ -11,12 +11,23 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Float i clear</h1>
+    <p><code>float</code> posa una caixa a un costat perquè el text puga envoltar-la. <code>clear</code> fa que l’element següent comence davall de les caixes flotants del costat indicat.</p>
     <section class="bloc">
         <h2>Un element flotant i un text que l’envolta</h2>
         <div class="escena"><div style="display:flow-root"><div class="mostra" style="float:left;width:68px;height:68px;margin-right:12px">Figura</div><div>Este text passa pel costat de la figura.</div><div style="clear:left">Amb <code>clear: left</code>, el peu comença davall de la caixa flotant.</div></div></div>
         <pre><code>.figura { float: left; width: 68px; height: 68px; margin-right: 12px; }
 .peu { clear: left; }</code></pre>
-        <p>El text aprofita l’espai disponible al costat de la figura. <code>clear</code> obliga el peu a començar més avall.</p>
+        <p>Amb <code>float: left</code>, la figura queda a l’esquerra i el text passa pel costat dret. <code>clear: left</code> situa el peu davall de la figura flotant. Ací el contenidor usa <code>display: flow-root</code> perquè el seu fons envolte la figura.</p>
+    </section>
+
+    <section class="bloc">
+        <h2>Flotar a la dreta</h2>
+        <div class="escena">
+            <div style="display:flow-root"><div class="mostra" style="float:right;width:68px;height:68px;margin-left:12px">Figura</div><div>El text comença a l’esquerra de la figura.</div><div style="clear:both">Este peu comença davall dels elements flotants dels dos costats.</div></div>
+        </div>
+        <pre><code>.figura { float: right; margin-left: 12px; }
+.peu { clear: both; }</code></pre>
+        <p>Amb <code>float: right</code>, la figura va a la dreta. <code>clear: both</code> funciona amb elements flotants a l’esquerra i a la dreta. Per organitzar files senceres de caixes, els apunts introduïxen Flexbox i Grid.</p>
     </section>
 </main>
 </body>

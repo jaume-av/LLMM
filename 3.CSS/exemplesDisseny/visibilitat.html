@@ -11,12 +11,14 @@
 <main>
     <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
     <h1>Visibilitat</h1>
+    <p>Ocultar una caixa i llevar-la del flux són dos efectes diferents. Fixa’t en la posició de C quan desapareix B.</p>
     <section class="bloc">
         <h2>Ocultar una caixa i comprovar si conserva l’espai</h2>
-        <div class="escena"><p>Amb <code>visibility: hidden</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="visibility:hidden">B</span><span class="mostra">C</span></div><p>Amb <code>display: none</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="display:none">B</span><span class="mostra">C</span></div></div>
-        <pre><code>.oculta { visibility: hidden; }
+        <div class="escena"><p>Amb <code>visibility: visible</code> (valor inicial)</p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="visibility:visible">B</span><span class="mostra">C</span></div><p>Amb <code>visibility: hidden</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="visibility:hidden">B</span><span class="mostra">C</span></div><p>Amb <code>display: none</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="display:none">B</span><span class="mostra">C</span></div></div>
+        <pre><code>.visible { visibility: visible; }
+.oculta { visibility: hidden; }
 .eliminada { display: none; }</code></pre>
-        <p>En la primera fila, C conserva el lloc. En la segona, C es mou al costat d’A perquè B ha deixat d’ocupar espai.</p>
+        <p>Pren la primera fila com a referència. Amb <code>visibility: hidden</code>, B deixa de veure’s i C es queda on estava. Amb <code>display: none</code>, B deixa d’ocupar espai i C es mou al costat d’A. Si vols evitar que el contingut del voltant es moga, usa <code>visibility: hidden</code>.</p>
     </section>
 </main>
 </body>

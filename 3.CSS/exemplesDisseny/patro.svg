@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100">
+  <title>Muntanyes amb un sol</title>
+  <rect width="180" height="100" fill="#b9ddf6"/>
+  <circle cx="142" cy="27" r="13" fill="#ffcf63"/>
+  <path d="M0 100 59 28 117 100Z" fill="#527ca5"/>
+  <path d="M74 100 127 49 180 100Z" fill="#30597e"/>
+</svg>

@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    padding: clamp(16px, 5vw, 40px);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #23384d;
+    background: #eef3f9;
+}
+
+main {
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+h1 {
+    color: #123c69;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 0;
+    color: #0b3c5d;
+    font-size: 1.25rem;
+}
+
+a {
+    color: #123c69;
+}
+
+.bloc {
+    margin-block: 24px;
+    padding: 20px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 4px 15px rgb(0 0 0 / 10%);
+}
+
+pre {
+    overflow: auto;
+    padding: 12px;
+    border-radius: 6px;
+    background: #eef3f9;
+}
+
+.escena {
+    overflow: auto;
+    padding: 12px;
+    background: #f3f7fc;
+}
+
+.mostra {
+    background-color: #cee3fc;
+    color: #123c69;
+}
+
+.control {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.comparacio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+}
+
+.comparacio > div {
+    padding: 12px;
+    background: #e6edf5;
+}
+
+.etiqueta {
+    margin: 0 0 8px;
+}
+
+.caixa-referencia {
+    outline: 1px dashed #617589;
+    background: #e6edf5;
+}

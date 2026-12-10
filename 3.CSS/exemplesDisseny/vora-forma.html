@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vora, forma i ombra · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Vora, forma i ombra</h1>
+    <section class="bloc">
+        <h2 id="vora">Estils de vora</h2>
+        <div class="escena"><div class="comparacio"><div style="border:3px solid;">solid</div><div style="border:3px dashed;">dashed</div><div style="border:3px dotted;">dotted</div><div style="border:5px double;">double</div></div></div>
+        <pre><code>.continua { border: 3px solid; }
+.ratlles { border: 3px dashed; }
+.punts { border: 3px dotted; }
+.doble { border: 5px double; }</code></pre>
+        <p>El segon valor indica com es dibuixa la línia.</p>
+    </section>
+    <section class="bloc">
+        <h2 id="arrodoniment">Arrodonir una vora</h2>
+        <div class="escena"><div style="display:flex;gap:20px"><div class="mostra" style="width:75px;height:75px;border-radius:12px"></div><div class="mostra" style="width:75px;height:75px;border-radius:50%"></div></div></div>
+        <pre><code>.quadrat { width: 75px; height: 75px; border-radius: 12px; }
+.cercle { width: 75px; height: 75px; border-radius: 50%; }</code></pre>
+        <p>Amb la mateixa amplària i altura, <code>50%</code> converteix el quadrat en un cercle.</p>
+    </section>
+    <section class="bloc">
+        <h2 id="ombra">Ombra exterior i interior</h2>
+        <div class="escena"><div class="comparacio"><div style="box-shadow:4px 5px 12px rgb(0 0 0 / 25%)">Ombra exterior</div><div style="box-shadow:inset 4px 5px 12px rgb(0 0 0 / 25%)">Ombra interior</div></div></div>
+        <pre><code>.exterior { box-shadow: 4px 5px 12px rgb(0 0 0 / 25%); }
+.interior { box-shadow: inset 4px 5px 12px rgb(0 0 0 / 25%); }</code></pre>
+        <p>Els dos primers valors desplacen l’ombra i el tercer la difumina. Amb <code>inset</code>, l’ombra es dibuixa dins de la caixa.</p>
+    </section>
+</main>
+</body>
+</html>

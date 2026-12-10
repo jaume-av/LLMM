@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fons · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Fons</h1>
+    <section class="bloc">
+        <h2>Mida i posició d’una imatge de fons</h2>
+        <div class="escena"><div class="comparacio"><section><p class="etiqueta"><code>cover</code></p><div style="height:150px;background:#d6e5f7 url(patro.svg) center/cover no-repeat"></div></section><section><p class="etiqueta"><code>contain</code></p><div style="height:150px;background:#d6e5f7 url(patro.svg) center/contain no-repeat"></div></section></div></div>
+        <pre><code>.caixa { background-image: url(&quot;patro.svg&quot;); background-repeat: no-repeat; background-position: center; }
+.cobrir { background-size: cover; }
+.contindre { background-size: contain; }</code></pre>
+        <p><code>cover</code> ompli tota la caixa i pot retallar part de la imatge. <code>contain</code> mostra la imatge completa i pot deixar espai lliure.</p>
+    </section>
+    <section class="bloc">
+        <h2>Repetició del fons</h2>
+        <div class="escena"><div style="height:90px;background:#d6e5f7 url(patro.svg) left center/80px auto repeat-x"></div></div>
+        <pre><code>.caixa { background: url(&quot;patro.svg&quot;) left center / 80px auto repeat-x; }</code></pre>
+        <p><code>repeat-x</code> repeteix la imatge en horitzontal.</p>
+    </section>
+</main>
+</body>
+</html>

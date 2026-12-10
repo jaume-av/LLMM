@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Model de caixa i box-sizing · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    <style>.caixa { width: 300px; height: 150px; padding: 10px; border: 2px solid; box-sizing: content-box; }</style>
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Model de caixa i box-sizing</h1>
+    <section class="bloc">
+        <h2>La mateixa caixa amb els dos valors</h2>
+        <div class="escena"><label class="control"><input id="mode" type="checkbox"> Activa <code>border-box</code></label>
+            <div class="caixa mostra">Contingut</div>
+            <p id="mides" aria-live="polite">Caixa: 324 × 174 px · Contingut: 300 × 150 px</p></div>
+        <pre><code id="codi">.caixa {
+    width: 300px;
+    height: 150px;
+    padding: 10px;
+    border: 2px solid;
+    box-sizing: content-box;
+}</code></pre>
+        <p>Amb <code>content-box</code>, les mides corresponen al contingut. Amb <code>border-box</code>, es mesuren de vora a vora. El marge queda fora en els dos casos.</p>
+    </section>
+    <script>
+        const mode = document.getElementById('mode');
+        const caixa = document.querySelector('.caixa');
+        const mides = document.getElementById('mides');
+        const codi = document.getElementById('codi');
+        const codiBase = codi.textContent;
+
+        function actualitza() {
+            const valor = mode.checked ? 'border-box' : 'content-box';
+            caixa.style.boxSizing = valor;
+            const estil = getComputedStyle(caixa);
+            const horitzontal = parseFloat(estil.paddingLeft) + parseFloat(estil.paddingRight)
+                + parseFloat(estil.borderLeftWidth) + parseFloat(estil.borderRightWidth);
+            const vertical = parseFloat(estil.paddingTop) + parseFloat(estil.paddingBottom)
+                + parseFloat(estil.borderTopWidth) + parseFloat(estil.borderBottomWidth);
+            const ample = caixa.offsetWidth;
+            const alt = caixa.offsetHeight;
+            mides.textContent = `Caixa: ${ample} × ${alt} px · Contingut: ${ample - horitzontal} × ${alt - vertical} px`;
+            codi.textContent = codiBase.replace('content-box', valor);
+        }
+
+        mode.addEventListener('change', actualitza);
+        actualitza();
+    </script>
+</main>
+</body>
+</html>

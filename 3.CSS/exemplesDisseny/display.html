@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Display · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Display</h1>
+    <section class="bloc">
+        <h2>Block, inline i inline-block</h2>
+        <div class="escena"><p>Abans <span class="mostra" style="display:block;width:120px;outline:1px solid">block</span> Després</p><p>Abans <span class="mostra" style="display:inline;width:120px;outline:1px solid">inline</span> Després</p><p>Abans <span class="mostra" style="display:inline-block;width:120px;outline:1px solid">inline-block</span> Després</p></div>
+        <pre><code>.bloc-demo { display: block; }
+.linia { display: inline; }
+.linia-caixa { display: inline-block; }
+.mostra { width: 120px; }</code></pre>
+        <p><code>block</code> ocupa una línia pròpia. <code>inline</code> continua en la línia i, en un <code>span</code>, el <code>width</code> no s’aplica. <code>inline-block</code> continua en la línia i respecta l’amplària.</p>
+    </section>
+    <section class="bloc">
+        <h2>Flex i grid</h2>
+        <div class="escena"><p class="etiqueta">Flex</p><div style="display:flex;gap:8px"><span class="mostra">U</span><span class="mostra">Dos</span><span class="mostra">Tres</span></div><p>Grid</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span class="mostra">U</span><span class="mostra">Dos</span><span class="mostra">Tres</span></div></div>
+        <pre><code>.fila { display: flex; gap: 8px; }
+.quadricula { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }</code></pre>
+        <p>Flex distribueix els elements en una fila en este exemple. Grid els reparteix en dues columnes.</p>
+    </section>
+</main>
+</body>
+</html>

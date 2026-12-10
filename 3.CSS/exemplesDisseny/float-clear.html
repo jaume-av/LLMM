@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Float i clear · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Float i clear</h1>
+    <section class="bloc">
+        <h2>Un element flotant i un text que l’envolta</h2>
+        <div class="escena"><div style="display:flow-root"><div class="mostra" style="float:left;width:68px;height:68px;margin-right:12px">Figura</div><div>Este text passa pel costat de la figura.</div><div style="clear:left">Amb <code>clear: left</code>, el peu comença davall de la caixa flotant.</div></div></div>
+        <pre><code>.figura { float: left; width: 68px; height: 68px; margin-right: 12px; }
+.peu { clear: left; }</code></pre>
+        <p>El text aprofita l’espai disponible al costat de la figura. <code>clear</code> obliga el peu a començar més avall.</p>
+    </section>
+</main>
+</body>
+</html>

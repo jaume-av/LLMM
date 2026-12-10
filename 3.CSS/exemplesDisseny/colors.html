@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Colors i transparència · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Colors i transparència</h1>
+    <section class="bloc">
+        <h2>Transparència del fons i de tot l’element</h2>
+        <div class="escena"><div class="comparacio"><div style="background-color:rgb(26 108 193 / 40%);color:#142c44">Només el fons és transparent</div><div style="background-color:rgb(26 108 193);opacity:.4;color:#142c44">Tot l’element perd opacitat</div></div></div>
+        <pre><code>.fons { background-color: rgb(26 108 193 / 40%); }
+.element { background-color: rgb(26 108 193); opacity: 0.4; }</code></pre>
+        <p>El canal alfa afecta el color del fons. <code>opacity</code> també fa transparent el text i la resta del contingut.</p>
+    </section>
+</main>
+</body>
+</html>

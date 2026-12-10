@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Visibilitat · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Visibilitat</h1>
+    <section class="bloc">
+        <h2>Ocultar una caixa i comprovar si conserva l’espai</h2>
+        <div class="escena"><p>Amb <code>visibility: hidden</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="visibility:hidden">B</span><span class="mostra">C</span></div><p>Amb <code>display: none</code></p><div style="display:flex;gap:8px"><span class="mostra">A</span><span class="mostra" style="display:none">B</span><span class="mostra">C</span></div></div>
+        <pre><code>.oculta { visibility: hidden; }
+.eliminada { display: none; }</code></pre>
+        <p>En la primera fila, C conserva el lloc. En la segona, C es mou al costat d’A perquè B ha deixat d’ocupar espai.</p>
+    </section>
+</main>
+</body>
+</html>

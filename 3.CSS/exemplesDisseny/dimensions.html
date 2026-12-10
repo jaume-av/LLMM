@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dimensions · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Dimensions</h1>
+    <section class="bloc">
+        <h2>Mida fixa i mida relativa</h2>
+        <div class="escena"><div class="caixa-referencia" style="max-width:260px"><div class="mostra" style="width:120px;height:60px">120 × 60 px</div><div class="mostra" style="width:50%;margin-top:8px">50%</div></div></div>
+        <pre><code>/* Contenidor de 260 px com a màxim */
+.fixa { width: 120px; height: 60px; }
+.relativa { width: 50%; }</code></pre>
+        <p>La primera caixa té una mida fixa. La segona ocupa la meitat de l’amplària disponible del contenidor.</p>
+    </section>
+    <section class="bloc">
+        <h2>Límits i altura automàtica</h2>
+        <div class="escena"><div class="mostra" style="width:80%;min-width:135px;max-width:270px;height:auto">L’amplària varia amb l’espai disponible. L’altura s’ajusta quan el text ocupa més línies.</div></div>
+        <pre><code>.caixa { width: 80%; min-width: 135px; max-width: 270px; height: auto; }</code></pre>
+        <p>En canviar l’amplària de la finestra, la caixa pot créixer o reduir-se entre els dos límits. <code>vh</code> i <code>vw</code> permeten prendre com a referència l’altura i l’amplària de la finestra.</p>
+    </section>
+</main>
+</body>
+</html>

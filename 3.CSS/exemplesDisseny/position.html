@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Posició · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Posició</h1>
+    <section class="bloc">
+        <h2>Relative conserva el lloc original</h2>
+        <div class="escena"><div class="caixa-referencia" style="width:100px;height:28px"><div class="mostra" style="position:relative;top:10px;left:20px">Moguda</div></div><p>El text següent manté el seu lloc.</p></div>
+        <pre><code>.caixa { position: relative; top: 10px; left: 20px; }</code></pre>
+        <p>El rectangle discontinu marca el lloc original. El desplaçament visual no reordena el contingut següent.</p>
+    </section>
+    <section class="bloc">
+        <h2>Absolute usa un contenidor de referència</h2>
+        <div class="escena"><div class="caixa-referencia" style="position:relative;min-height:75px;padding:8px"><span>Contenidor</span><span class="mostra" style="position:absolute;top:8px;right:8px">Absolute</span></div></div>
+        <pre><code>.contenidor { position: relative; }
+.caixa { position: absolute; top: 8px; right: 8px; }</code></pre>
+        <p>La caixa es col·loca a 8 px de dalt i de la dreta del contenidor posicionat. No reserva espai en el flux normal.</p>
+    </section>
+    <section class="bloc">
+        <h2>Fixed i sticky quan desplaces la pàgina</h2>
+        <div class="escena"><details><summary>Mostra una etiqueta fixa</summary><span class="mostra" style="position:fixed;right:12px;bottom:12px;z-index:1;padding:6px;pointer-events:none">Fixed</span></details><div class="caixa-referencia" style="overflow:auto;height:110px;margin-top:12px"><p>Desplaça este requadre.</p><div class="mostra" style="position:sticky;top:0">Sticky</div><div style="min-height:180px">Contingut del requadre</div></div></div>
+        <pre><code>.fixa { position: fixed; right: 12px; bottom: 12px; }
+.enganxada { position: sticky; top: 0; }</code></pre>
+        <p>L’etiqueta fixa pren la finestra com a referència. L’etiqueta sticky s’enganxa al capdamunt del requadre quan hi desplaces el contingut.</p>
+    </section>
+</main>
+</body>
+</html>

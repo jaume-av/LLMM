@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marge i emplenament · Regles CSS</title>
+    <link rel="stylesheet" href="exemples.css">
+    
+</head>
+<body>
+<main>
+    <a href="../3.3Disseny.html">Torna als apunts del 3.3</a>
+    <h1>Marge i emplenament</h1>
+    <section class="bloc">
+        <h2 id="marge">El marge crea espai exterior</h2>
+        <div class="escena"><div class="caixa-referencia" style="display:flow-root"><div class="mostra" style="margin:20px 30px 10px 15px">La caixa blava és l’element.</div></div></div>
+        <pre><code>.caixa { margin: 20px 30px 10px 15px; }</code></pre>
+        <p>Des de dalt i en sentit horari, els marges fan 20, 30, 10 i 15 px. L’espai gris queda fora del fons blau.</p>
+    </section>
+    <section class="bloc">
+        <h2 id="padding">El padding crea espai interior</h2>
+        <div class="escena"><div class="mostra" style="padding:10px 25px;border:2px solid"><span style="background:white">Contingut</span></div></div>
+        <pre><code>.caixa { padding: 10px 25px; border: 2px solid; }</code></pre>
+        <p>Els 10 px s’apliquen dalt i baix. Els 25 px s’apliquen a l’esquerra i a la dreta. El blau entre el contingut i la vora mostra l’espai interior.</p>
+    </section>
+</main>
+</body>
+</html>

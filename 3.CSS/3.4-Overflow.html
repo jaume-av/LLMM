@@ -64,6 +64,43 @@
             font-size: 14px;
             background: #fdfdfd;
         }
+        .llista-demo {
+            width: 280px;
+            max-width: 100%;
+            height: 150px;
+            box-sizing: border-box;
+            padding: 8px;
+            border: 2px solid #123c69;
+            background: #eef3f9;
+        }
+
+        .llista-demo > article {
+            margin: 0 0 8px;
+            padding: 8px;
+            border-left: 4px solid #0275d8;
+            background: white;
+        }
+
+        .llista-demo h3, .llista-demo p {
+            margin: 0;
+        }
+
+        .llista-horitzontal {
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+
+        .llista-horitzontal > article {
+            display: inline-block;
+            width: 140px;
+            margin-right: 8px;
+        }
+
+        .llista-vertical {
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
     </style>
 
 </head>
@@ -90,22 +127,18 @@
 <!-- scroll -->
 <div class="bloc">
     <div class="titol">overflow: scroll</div>
-    <p>La lletra cap dins de la caixa. <code>scroll</code> demana la barra igualment, però el navegador o el sistema pot amagar-la quan està inactiva.</p>
-    <div class="caixa scroll" style="overflow: scroll;">A</div>
+    <div class="caixa scroll" style="overflow: scroll;" tabindex="0" role="region" aria-label="Text llarg amb overflow scroll">
+        Aquest text és prou llarg per desbordar la caixa. Desplaça’t dins del marc per llegir el text complet. Final del text.
+    </div>
 </div>
 
 <!-- auto -->
 <div class="bloc">
     <div class="titol">overflow: auto</div>
-    <p>Les dues caixes tenen la mateixa mida i la mateixa regla. En la primera, la lletra cap. En la segona, desplaça’t dins de la caixa fins a llegir «Final del text».</p>
-    <p>Amb una lletra</p>
-    <div class="caixa auto" style="overflow: auto;">A</div>
-    <p>Amb text que desborda</p>
-    <div class="caixa auto" style="overflow: auto;" tabindex="0" role="region" aria-label="Text llarg per a provar el desplaçament">
-        En aquesta caixa hi ha prou text per ocupar més línies que les que es veuen.
-        Pots usar la roda del ratolí o, amb la caixa enfocada, les fletxes del teclat.
-        Final del text.
+    <div class="caixa auto" style="overflow: auto;" tabindex="0" role="region" aria-label="Text llarg amb overflow auto">
+        Aquest text és prou llarg per desbordar la caixa. Desplaça’t dins del marc per llegir el text complet. Final del text.
     </div>
+    <p>Els dos exemples poden veure’s igual perquè els dos textos desborden i es poden desplaçar. <code>auto</code> activa el desplaçament quan cal. <code>scroll</code> demana la barra fins i tot si el contingut cap, però el navegador o el sistema pot amagar-la quan està inactiva.</p>
 </div>
 
 <!-- overflow-x / y -->
@@ -115,6 +148,83 @@
         TEXTLAAAAARGAAAAAASENSEESPACISPERFORÇARHORIZONTALMENT
     </div>
 </div>
+
+<!-- auto i scroll amb fitxes -->
+<section class="bloc">
+    <h2 class="titol">Prova el desbordament amb fitxes</h2>
+    <p>Les tres caixes tenen la mateixa altura (150 px). El marc blau marca el límit de cada caixa.</p>
+
+    <h3><code>auto</code> amb una fitxa</h3>
+    <div class="llista-demo" style="overflow: auto;">
+        <article>
+            <h3>09.00 · Obertura</h3>
+            <p>Recull l’entrada al vestíbul.</p>
+        </article>
+    </div>
+
+    <h3 id="auto-quatre-fitxes"><code>auto</code> amb quatre fitxes</h3>
+    <p>Desplaça’t dins del marc amb la roda del ratolí o entra-hi amb Tab i usa les fletxes. L’última fitxa es titula «Tancament».</p>
+    <div class="llista-demo" style="overflow: auto;" tabindex="0" role="region" aria-labelledby="auto-quatre-fitxes">
+        <article>
+            <h3>09.00 · Obertura</h3>
+            <p>Recull l’entrada al vestíbul.</p>
+        </article>
+        <article>
+            <h3>10.00 · Visita guiada</h3>
+            <p>El grup ix del pati principal.</p>
+        </article>
+        <article>
+            <h3>11.30 · Taller</h3>
+            <p>El material està preparat a l’aula.</p>
+        </article>
+        <article>
+            <h3>13.00 · Tancament</h3>
+            <p>Deixa l’acreditació a l’eixida.</p>
+        </article>
+    </div>
+
+    <h3 id="scroll-quatre-fitxes"><code>scroll</code> amb les mateixes quatre fitxes</h3>
+    <div class="llista-demo" style="overflow: scroll;" tabindex="0" role="region" aria-labelledby="scroll-quatre-fitxes">
+        <article>
+            <h3>09.00 · Obertura</h3>
+            <p>Recull l’entrada al vestíbul.</p>
+        </article>
+        <article>
+            <h3>10.00 · Visita guiada</h3>
+            <p>El grup ix del pati principal.</p>
+        </article>
+        <article>
+            <h3>11.30 · Taller</h3>
+            <p>El material està preparat a l’aula.</p>
+        </article>
+        <article>
+            <h3>13.00 · Tancament</h3>
+            <p>Deixa l’acreditació a l’eixida.</p>
+        </article>
+    </div>
+    <p>Compara esta caixa amb l’anterior. En les dues pots arribar a «Tancament» perquè el contingut supera l’altura del marc.</p>
+</section>
+
+<!-- desbordament horitzontal i vertical amb fitxes -->
+<section class="bloc">
+    <h2 class="titol">En quina direcció desborda?</h2>
+
+    <h3 id="demo-eix-x"><code>overflow-x: auto</code> · Horitzontal</h3>
+    <p>Desplaça’t cap a la dreta per trobar «Sala 3». Amb el requadre enfocat pots usar les fletxes esquerra i dreta.</p>
+    <div class="llista-demo llista-horitzontal" tabindex="0" role="region" aria-labelledby="demo-eix-x">
+        <article><h3>Sala 1</h3><p>Exposició</p></article>
+        <article><h3>Sala 2</h3><p>Projecció</p></article>
+        <article><h3>Sala 3</h3><p>Taller</p></article>
+    </div>
+
+    <h3 id="demo-eix-y"><code>overflow-y: auto</code> · Vertical</h3>
+    <p>Desplaça’t cap avall per trobar «Sala 3». Amb el requadre enfocat pots usar les fletxes de dalt i de baix.</p>
+    <div class="llista-demo llista-vertical" tabindex="0" role="region" aria-labelledby="demo-eix-y">
+        <article><h3>Sala 1</h3><p>Exposició</p></article>
+        <article><h3>Sala 2</h3><p>Projecció</p></article>
+        <article><h3>Sala 3</h3><p>Taller</p></article>
+    </div>
+</section>
 
 </body>
 </html>

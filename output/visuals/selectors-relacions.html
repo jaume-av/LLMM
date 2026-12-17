@@ -1,0 +1,112 @@
+<div id="selectors-relacions" lang="ca">
+  <h2>Selectors per relació entre elements</h2>
+  <div class="viz-controls">
+    <label class="form-label">Selector CSS
+      <select class="form-select" id="relacio-selector">
+        <option value="article p">Descendents · article p</option>
+        <option value="article > p">Fills directes · article &gt; p</option>
+        <option value="h2 + p">Germà adjacent · h2 + p</option>
+        <option value="h2 ~ p">Germans posteriors · h2 ~ p</option>
+        <option value="article > p.destacat">Fill directe amb classe · article &gt; p.destacat</option>
+        <option value="article > p:last-child">Últim fill · article &gt; p:last-child</option>
+      </select>
+    </label>
+  </div>
+  <p id="relacio-resultat" aria-live="polite"></p>
+  <div class="relacio-panells">
+    <div>
+      <h3>HTML</h3>
+      <div id="relacio-font"></div>
+    </div>
+    <div>
+      <h3>Resultat</h3>
+      <div id="relacio-mostra">
+        <article>
+          <p>Avís previ</p>
+          <h2>Biblioteca</h2>
+          <p class="destacat">Horari</p>
+          <section>
+            <p class="destacat">Sala d’estudi</p>
+          </section>
+          <p>Préstec de llibres</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+#selectors-relacions { display:grid; gap:var(--font-size-base); }
+#selectors-relacions .relacio-panells {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 290px),1fr));
+  gap:var(--font-size-base);
+}
+#selectors-relacions h3 { margin-bottom:calc(var(--font-size-base) * .5); }
+#relacio-font code { display:block; white-space:pre-wrap; overflow-wrap:anywhere; }
+#relacio-mostra h2 { font:inherit; }
+#relacio-mostra article { display:grid; gap:4px; }
+#relacio-mostra section { margin-inline-start:1rem; padding-inline-start:.5rem; border-inline-start:1px solid var(--border); }
+#selectors-relacions .coincideix {
+  background:color-mix(in srgb,var(--viz-series-1) 23%,var(--background));
+  color:var(--foreground);
+  box-shadow:inset 2px 0 var(--viz-series-1);
+}
+#relacio-mostra .coincideix::after { content:" ✓"; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('selectors-relacions');
+  const select = root.querySelector('#relacio-selector');
+  const sample = root.querySelector('#relacio-mostra');
+  const source = root.querySelector('#relacio-font');
+  const result = root.querySelector('#relacio-resultat');
+  const descriptions = [
+    'Tots els paràgrafs de l’article, inclòs el que està dins de la secció.',
+    'Només els paràgrafs que tenen l’article com a pare directe.',
+    'El paràgraf situat immediatament després del títol, amb el mateix pare.',
+    'Els paràgrafs posteriors al títol que tenen el mateix pare.',
+    'El paràgraf ha de ser fill directe de l’article i tindre la classe destacat.',
+    'El paràgraf ha de ser fill directe de l’article i l’últim element entre els seus germans.'
+  ];
+  const lines = new Map();
+  function showSource(element, depth) {
+    const tag = element.localName;
+    const classAttr = element.className ? ' class="' + element.className + '"' : '';
+    const line = document.createElement('code');
+    const indent = '  '.repeat(depth);
+    const open = '<' + tag + classAttr + '>';
+    const close = '</' + tag + '>';
+    line.textContent = indent + (element.children.length ? open : open + element.textContent + close);
+    lines.set(element, line);
+    source.append(line);
+    if (element.children.length) {
+      for (const child of element.children) showSource(child, depth + 1);
+      const closing = document.createElement('code');
+      closing.textContent = indent + close;
+      source.append(closing);
+    }
+  }
+  showSource(sample.firstElementChild, 0);
+  function update() {
+    const matches = new Set(sample.querySelectorAll(select.value));
+    for (const [element, line] of lines) {
+      element.classList.toggle('coincideix', matches.has(element));
+      line.classList.toggle('coincideix', matches.has(element));
+    }
+    const names = Array.from(matches, element => element.textContent);
+    result.textContent = descriptions[select.selectedIndex] + ' Coincidències: ' + names.join(', ') + '.';
+  }
+  select.addEventListener('change', () => {
+    update();
+    window.openai?.setWidgetState?.({modelContent:{selector:select.value}})?.catch(() => {});
+  });
+  function restore(state) {
+    if (Array.from(select.options).some(option => option.value === state?.modelContent?.selector)) {
+      select.value = state.modelContent.selector;
+    }
+    update();
+  }
+  window.addEventListener('openai:set_globals', event => restore(event.detail?.globals?.widgetState));
+  restore(window.openai?.widgetState);
+})();
+</script>

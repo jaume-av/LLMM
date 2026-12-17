@@ -90,16 +90,21 @@
 <!-- scroll -->
 <div class="bloc">
     <div class="titol">overflow: scroll</div>
-    <div class="caixa scroll" style="overflow: scroll;">
-        Aquest text és extremadament llarg i mostra barres d’scroll encara que no siguen necessàries.
-    </div>
+    <p>La lletra cap dins de la caixa. <code>scroll</code> demana la barra igualment, però el navegador o el sistema pot amagar-la quan està inactiva.</p>
+    <div class="caixa scroll" style="overflow: scroll;">A</div>
 </div>
 
 <!-- auto -->
 <div class="bloc">
     <div class="titol">overflow: auto</div>
-    <div class="caixa auto" style="overflow: auto;">
-        Aquest text és extremadament llarg i mostra scroll només quan realment és necessari.
+    <p>Les dues caixes tenen la mateixa mida i la mateixa regla. En la primera, la lletra cap. En la segona, desplaça’t dins de la caixa fins a llegir «Final del text».</p>
+    <p>Amb una lletra</p>
+    <div class="caixa auto" style="overflow: auto;">A</div>
+    <p>Amb text que desborda</p>
+    <div class="caixa auto" style="overflow: auto;" tabindex="0" role="region" aria-label="Text llarg per a provar el desplaçament">
+        En aquesta caixa hi ha prou text per ocupar més línies que les que es veuen.
+        Pots usar la roda del ratolí o, amb la caixa enfocada, les fletxes del teclat.
+        Final del text.
     </div>
 </div>
 

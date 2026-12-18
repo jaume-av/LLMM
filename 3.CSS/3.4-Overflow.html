@@ -50,7 +50,6 @@
         /* COLORS  */
         .visible { border: 3px solid #d9534f; }
         .hidden  { border: 3px solid #0275d8; }
-        .scroll  { border: 3px solid #5cb85c; }
         .auto    { border: 3px solid #f0ad4e; }
 
         /* exemple overflow-x / overflow-y */
@@ -124,32 +123,24 @@
     </div>
 </div>
 
-<!-- scroll -->
-<div class="bloc">
-    <div class="titol">overflow: scroll</div>
-    <div class="caixa scroll" style="overflow: scroll;" tabindex="0" role="region" aria-label="Text llarg amb overflow scroll">
-        Aquest text és prou llarg per desbordar la caixa. Desplaça’t dins del marc per llegir el text complet. Final del text.
-    </div>
-</div>
-
 <!-- auto -->
 <div class="bloc">
     <div class="titol">overflow: auto</div>
     <div class="caixa auto" style="overflow: auto;" tabindex="0" role="region" aria-label="Text llarg amb overflow auto">
         Aquest text és prou llarg per desbordar la caixa. Desplaça’t dins del marc per llegir el text complet. Final del text.
     </div>
-    <p>Els dos exemples poden veure’s igual perquè els dos textos desborden i es poden desplaçar. <code>auto</code> activa el desplaçament quan cal. <code>scroll</code> demana la barra fins i tot si el contingut cap, però el navegador o el sistema pot amagar-la quan està inactiva.</p>
+    <p>Amb <code>auto</code>, pots desplaçar-te dins de la caixa quan el text supera l’altura del marc. Si el contingut cap, la caixa no necessita barres.</p>
 </div>
 
 <!-- overflow-x / y -->
 <div class="bloc">
     <div class="titol">overflow-x / overflow-y</div>
-    <div class="xscroll" style="overflow-x: scroll; overflow-y: hidden;">
+    <div class="xscroll" style="overflow-x: auto; overflow-y: hidden;">
         TEXTLAAAAARGAAAAAASENSEESPACISPERFORÇARHORIZONTALMENT
     </div>
 </div>
 
-<!-- auto i scroll amb fitxes -->
+<!-- auto amb fitxes -->
 <section class="bloc">
     <h2 class="titol">Prova el desbordament amb fitxes</h2>
     <p>Les tres caixes tenen la mateixa altura (150 px). El marc blau marca el límit de cada caixa.</p>
@@ -183,35 +174,39 @@
         </article>
     </div>
 
-    <h3><code>scroll</code> amb una fitxa</h3>
-    <div class="llista-demo" style="overflow: scroll;">
-        <article>
-            <h3>09.00 · Obertura</h3>
-            <p>Recull l’entrada al vestíbul.</p>
-        </article>
-    </div>
-    <p>Compara esta caixa amb la d’<code>auto</code> amb una fitxa. Si el navegador amaga les barres inactives, es poden veure igual. En les dues, la fitxa cap sencera.</p>
+    <details>
+        <summary>Nota sobre <code>overflow: scroll</code></summary>
+        <p>Amb barres que ocupen espai, <code>scroll</code> pot reservar eixe espai encara que el contingut càpia. Si les barres queden ocultes, els dos valors poden veure’s igual. Quan hi ha desbordament, els dos permeten desplaçar el contingut.</p>
+        <h3><code>scroll</code> amb una fitxa</h3>
+        <div class="llista-demo" style="overflow: scroll;">
+            <article>
+                <h3>09.00 · Obertura</h3>
+                <p>Recull l’entrada al vestíbul.</p>
+            </article>
+        </div>
+        <p>Compara esta caixa amb la d’<code>auto</code> amb una fitxa. Si el navegador amaga les barres inactives, es poden veure igual. En les dues, la fitxa cap sencera.</p>
 
-    <h3 id="scroll-quatre-fitxes"><code>scroll</code> amb les mateixes quatre fitxes</h3>
-    <div class="llista-demo" style="overflow: scroll;" tabindex="0" role="region" aria-labelledby="scroll-quatre-fitxes">
-        <article>
-            <h3>09.00 · Obertura</h3>
-            <p>Recull l’entrada al vestíbul.</p>
-        </article>
-        <article>
-            <h3>10.00 · Visita guiada</h3>
-            <p>El grup ix del pati principal.</p>
-        </article>
-        <article>
-            <h3>11.30 · Taller</h3>
-            <p>El material està preparat a l’aula.</p>
-        </article>
-        <article>
-            <h3>13.00 · Tancament</h3>
-            <p>Deixa l’acreditació a l’eixida.</p>
-        </article>
-    </div>
-    <p>Compara esta caixa amb l’anterior. En les dues pots arribar a «Tancament» perquè el contingut supera l’altura del marc.</p>
+        <h3 id="scroll-quatre-fitxes"><code>scroll</code> amb les mateixes quatre fitxes</h3>
+        <div class="llista-demo" style="overflow: scroll;" tabindex="0" role="region" aria-labelledby="scroll-quatre-fitxes">
+            <article>
+                <h3>09.00 · Obertura</h3>
+                <p>Recull l’entrada al vestíbul.</p>
+            </article>
+            <article>
+                <h3>10.00 · Visita guiada</h3>
+                <p>El grup ix del pati principal.</p>
+            </article>
+            <article>
+                <h3>11.30 · Taller</h3>
+                <p>El material està preparat a l’aula.</p>
+            </article>
+            <article>
+                <h3>13.00 · Tancament</h3>
+                <p>Deixa l’acreditació a l’eixida.</p>
+            </article>
+        </div>
+        <p>Compara esta caixa amb l’anterior. En les dues pots arribar a «Tancament» perquè el contingut supera l’altura del marc.</p>
+    </details>
 </section>
 
 <!-- desbordament horitzontal i vertical amb fitxes -->
